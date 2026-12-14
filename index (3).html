@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAPPU PLAYING PICTURES - ORIGINAL</title>
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --panel-dark: #101827;
+      --panel-border: rgba(148, 163, 184, 0.24);
+      --pink-sheet-light: #f8dce4;
+      --pink-sheet-mid: #f0cfd8;
+      --pink-sheet-border: #25191f;
+      --ink-dark: #161114;
+      --win-green-bright: #22c55e;
+      --loss-red: #dc2626;
+      --gold: #facc15;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .app-shell {
+      width: 100%;
+      height: 100dvh;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      overflow: hidden;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: linear-gradient(135deg, #111c30 0%, #0d1424 100%);
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 5px 8px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: #fef08a;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    .account-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #a7f3d0;
+      white-space: nowrap;
+    }
+
+    .account-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #ffffff;
+      background: #1e293b;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-menu {
+      background: var(--gold);
+      color: #090d16;
+    }
+
+    .btn-admin {
+      background: #1d4ed8;
+      color: #eff6ff;
+    }
+
+    .btn-share {
+      background: #7c3aed;
+      color: #f5f3ff;
+    }
+
+    .btn-deposit {
+      background: #15803d;
+      color: #ffffff;
+    }
+
+    .btn-withdraw {
+      background: #be123c;
+      color: #ffffff;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .stat-card {
+      background: var(--panel-dark);
+      border: 1px solid var(--panel-border);
+      border-radius: 9px;
+      padding: 4px 8px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-size: 13px;
+      font-weight: 900;
+      color: #f8fafc;
+      line-height: 1.2;
+    }
+
+    .wallet-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .screen {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+      gap: 5px;
+      overflow: hidden;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .menu-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      align-content: center;
+      padding: 4px 2px;
+    }
+
+    @media (max-width: 680px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .menu-card {
+      background: linear-gradient(155deg, #172338 0%, #0e1626 100%);
+      border: 1.5px solid rgba(148, 163, 184, 0.3);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      color: #f8fafc;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .menu-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .menu-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.16);
+      color: #fde047;
+    }
+
+    .menu-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .menu-desc {
+      font-size: 11px;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+
+    .pink-sheet {
+      background: linear-gradient(180deg, var(--pink-sheet-light) 0%, var(--pink-sheet-mid) 100%);
+      border: 2px solid var(--pink-sheet-border);
+      border-radius: 10px;
+      padding: 5px 6px 6px;
+      color: var(--ink-dark);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+    }
+
+    .sheet-row-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+    }
+
+    .sheet-row-6 + .sheet-row-6 {
+      margin-top: 4px;
+    }
+
+    @keyframes gentleInkSway {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-1px) rotate(0.8deg);
+      }
+    }
+
+    @keyframes crispPopIn {
+      0% {
+        transform: scale(0.93);
+      }
+      65% {
+        transform: scale(1.04);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .cartoon-tile {
+      position: relative;
+      background-color: rgba(255, 255, 255, 0.28);
+      border: 1.8px solid var(--pink-sheet-border);
+      border-radius: 8px;
+      height: 58px;
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    @media (max-width: 480px) {
+      .cartoon-tile {
+        height: 48px;
+      }
+    }
+
+    .cartoon-tile:active {
+      transform: scale(0.96);
+    }
+
+    .symbol-svg-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: gentleInkSway 3.4s ease-in-out infinite;
+    }
+
+    .symbol-svg-wrap svg {
+      width: 92%;
+      height: 92%;
+      max-width: 42px;
+      max-height: 42px;
+      display: block;
+      stroke: var(--ink-dark);
+      stroke-width: 2.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .selected-green {
+      background-color: var(--win-green-bright) !important;
+      border-color: #14532d !important;
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.45);
+      animation: crispPopIn 0.2s ease-out;
+    }
+
+    .selected-green .symbol-svg-wrap svg {
+      stroke: #052e16;
+    }
+
+    .winner-flash {
+      background-color: #fde047 !important;
+      border-color: #b45309 !important;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.85);
+      animation: crispPopIn 0.25s ease-out;
+    }
+
+    .winner-flash .symbol-svg-wrap svg {
+      stroke: #451a03;
+    }
+
+    .bet-badge {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      background: #064e3b;
+      color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 6px;
+      padding: 0 4px;
+      font-size: 9px;
+      font-weight: 900;
+      line-height: 1.25;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .chip-grid-3x2 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .chip-btn {
+      height: 33px;
+      border-radius: 9px;
+      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      background: #1e293b;
+      color: #fef08a;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+    }
+
+    .chip-btn:active {
+      transform: scale(0.97);
+    }
+
+    .chip-btn.chip-clear {
+      border-color: rgba(248, 113, 113, 0.65);
+      color: #fca5a5;
+    }
+
+    .chip-btn.chip-selected {
+      background: var(--win-green-bright) !important;
+      border-color: #bbf7d0 !important;
+      color: #052e16 !important;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.45);
+    }
+
+    .parchii-result-strip {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px;
+      align-items: center;
+      background: var(--panel-dark);
+      border: 1px solid var(--panel-border);
+      border-radius: 9px;
+      padding: 4px 8px;
+      flex-shrink: 0;
+    }
+
+    .parchii-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fef3c7;
+      color: #1e1b18;
+      border: 1.5px solid #d97706;
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .result-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .outcome-tag {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 900;
+      background: rgba(148, 163, 184, 0.2);
+      color: #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .outcome-win {
+      background: rgba(34, 197, 94, 0.25);
+      color: #86efac;
+    }
+
+    .outcome-loss {
+      background: rgba(239, 68, 68, 0.25);
+      color: #fca5a5;
+    }
+
+    .history-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--panel-dark);
+      border: 1px solid var(--panel-border);
+      border-radius: 9px;
+      padding: 4px 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+
+    .history-line::-webkit-scrollbar {
+      display: none;
+    }
+
+    .history-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .radio-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-green {
+      background: var(--win-green-bright);
+    }
+
+    .dot-red {
+      background: var(--loss-red);
+    }
+
+    .record-box {
+      flex: 1;
+      min-height: 0;
+      background: var(--panel-dark);
+      border: 1px solid var(--panel-border);
+      border-radius: 9px;
+      overflow: auto;
+    }
+
+    table.record-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
+    }
+
+    table.record-table th {
+      position: sticky;
+      top: 0;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-weight: 800;
+      padding: 4px 6px;
+      text-align: left;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    table.record-table td {
+      padding: 3px 6px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      color: #f1f5f9;
+      font-weight: 700;
+    }
+
+    .wheel-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      background: radial-gradient(circle at top, #17253e 0%, #0d1526 75%);
+      border: 1.5px solid rgba(250, 204, 21, 0.28);
+      border-radius: 11px;
+      padding: 6px 8px;
+      flex-shrink: 0;
+    }
+
+    .wheel-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin: 0 auto;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(145deg, #fde047, #ca8a04 52%, #fef08a 100%);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.25);
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 15px solid #fde047;
+      z-index: 4;
+    }
+
+    #luckyWheelCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+      background: #0f172a;
+    }
+
+    .wheel-spin-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .wheel-spin-btn {
+      border: 1.5px solid #fef08a;
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 11px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #090d16;
+      cursor: pointer;
+    }
+
+    .wheel-spin-btn:active {
+      transform: scale(0.96);
+    }
+
+    .wheel-nums-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+    }
+
+    .wheel-num-btn {
+      position: relative;
+      height: 28px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+    }
+
+    .wheel-num-btn:active {
+      transform: scale(0.96);
+    }
+
+    .wheel-num-btn.selected-green {
+      background-color: var(--win-green-bright) !important;
+      border-color: #14532d !important;
+      color: #052e16 !important;
+    }
+
+    .wheel-num-btn.winner-flash {
+      background-color: #fde047 !important;
+      border-color: #b45309 !important;
+      color: #451a03 !important;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 410px;
+      background: #111827;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      border-radius: 14px;
+      padding: 14px;
+      color: #f8fafc;
+      max-height: 88dvh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 14px;
+      font-weight: 900;
+      margin: 0;
+    }
+
+    .close-x {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qr-box {
+      width: 104px;
+      height: 104px;
+      margin: 8px auto;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+    }
+
+    .qr-cell {
+      border-radius: 2px;
+    }
+
+    .input-dark {
+      width: 100%;
+      background: #090d16;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 8px;
+      padding: 6px 8px;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .scanner-preview {
+      width: 86px;
+      height: 86px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1.5px solid rgba(148, 163, 184, 0.45);
+      margin: 6px auto 0;
+      display: none;
+    }
+
+    .scanner-preview.visible {
+      display: block;
+    }
+
+    .admin-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    .admin-tab-btn {
+      padding: 5px 6px;
+      border-radius: 7px;
+      font-size: 10px;
+      font-weight: 800;
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      cursor: pointer;
+    }
+
+    .admin-tab-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #7dd3fc;
+    }
+
+    .box-box {
+      padding: 8px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .row-flex {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div>
+        <div class="brand-title">PAPPU PLAYING PICTURES - ORIGINAL</div>
+        <div class="row-flex" style="margin-top:2px;">
+          <span class="account-pill">
+            <span class="account-dot"></span>
+            <span id="accountBadgeText">ID: P#101 • ₹300</span>
+          </span>
+          <span class="brand-sub">10x Payout • ₹50 Refer</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="openReferralBtn" class="btn btn-share" onclick="openReferralModal()">Refer ₹50</button>
+        <button type="button" id="backToMenuBtn" class="btn btn-menu" onclick="showScreen('menuScreen')">Menu</button>
+        <button type="button" id="openAdminBtn" class="btn btn-admin" onclick="openAdminModal()">Admin</button>
+      </div>
+    </header>
+
+    <section class="stats-row" aria-label="Score and Countdown">
+      <div class="stat-card">
+        <div class="stat-label">Score</div>
+        <div id="scoreDisplay" class="stat-value">300</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Bet</div>
+        <div id="activeBetDisplay" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Countdown</div>
+        <div id="timerDisplay" class="stat-value">00:30</div>
+      </div>
+    </section>
+
+    <section class="wallet-bar" aria-label="Deposit and Withdraw">
+      <button type="button" id="depositBtn" class="btn btn-deposit" onclick="openWalletModal('deposit')">+ Deposit (Min ₹300)</button>
+      <button type="button" id="withdrawBtn" class="btn btn-withdraw" onclick="openWalletModal('withdraw')">- Withdraw (Min ₹300)</button>
+    </section>
+
+    <main id="menuScreen" class="screen active">
+      <div class="menu-grid">
+        <button type="button" id="openCartoonBoardBtn" class="menu-card" onclick="showScreen('cartoonScreen')">
+          <span class="menu-badge">6×2 PINK SHEET</span>
+          <div class="menu-title">12 Cartoon Board</div>
+          <div class="menu-desc">
+            12 classic symbols (Chhata, Futbol, Suraj, Diya, Gaay, Balti, Patang, Lattu, Gulab, Titli, Kabutar, Khargosh). Tap to bet, green highlight, Parchii slip &amp; 10x win.
+          </div>
+        </button>
+
+        <button type="button" id="openLuckyWheelBtn" class="menu-card" onclick="showScreen('wheelScreen')">
+          <span class="menu-badge">1-12 ARCADE WHEEL</span>
+          <div class="menu-title">1-12 Lucky Wheel</div>
+          <div class="menu-desc">
+            Smooth 1-12 wheel with spin controls below, green-highlighting number pads, Parchii slip &amp; 10x payout.
+          </div>
+        </button>
+
+        <button type="button" id="menuAdminCardBtn" class="menu-card" onclick="openAdminModal()">
+          <span class="menu-badge">PIN 1234</span>
+          <div class="menu-title">Admin Control (#admin)</div>
+          <div class="menu-desc">
+            Deposit QR/UPI setup, user withdrawal QR approvals/rejections, and live round/pool status.
+          </div>
+        </button>
+      </div>
+    </main>
+
+    <section id="cartoonScreen" class="screen">
+      <div class="pink-sheet">
+        <div id="cartoonRowTop" class="sheet-row-6"></div>
+        <div id="cartoonRowBottom" class="sheet-row-6"></div>
+      </div>
+
+      <div class="chip-grid-3x2">
+        <button type="button" class="chip-btn chip-value" data-chip="10" onclick="selectChip(10)">₹10</button>
+        <button type="button" class="chip-btn chip-value" data-chip="50" onclick="selectChip(50)">₹50</button>
+        <button type="button" class="chip-btn chip-value" data-chip="100" onclick="selectChip(100)">₹100</button>
+        <button type="button" class="chip-btn chip-value" data-chip="500" onclick="selectChip(500)">₹500</button>
+        <button type="button" class="chip-btn chip-value" data-chip="1000" onclick="selectChip(1000)">₹1000</button>
+        <button type="button" class="chip-btn chip-clear" onclick="clearCurrentBets()">Clear</button>
+      </div>
+
+      <div class="parchii-result-strip">
+        <button type="button" class="parchii-btn" onclick="openParchiiModal('cartoon')">Parchii</button>
+        <div class="result-line">
+          <span id="cartoonStatusText">Tap symbols &amp; bet</span>
+          <span id="cartoonOutcomeBadge" class="outcome-tag">READY</span>
+        </div>
+      </div>
+
+      <div id="cartoonHistoryLine" class="history-line"></div>
+
+      <div class="record-box">
+        <table class="record-table">
+          <thead>
+            <tr>
+              <th>Round</th>
+              <th>Winner</th>
+              <th>Bet</th>
+              <th>Payout</th>
+            </tr>
+          </thead>
+          <tbody id="cartoonRecordBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="wheelScreen" class="screen">
+      <div class="wheel-layout">
+        <div class="wheel-wrap">
+          <div class="wheel-pointer"></div>
+          <canvas id="luckyWheelCanvas" width="220" height="220"></canvas>
+        </div>
+
+        <div class="wheel-spin-row">
+          <button type="button" id="spinWheelNowBtn" class="wheel-spin-btn" onclick="spinWheelRound('manual')">Spin 1-12</button>
+        </div>
+
+        <div id="wheelNumsGrid" class="wheel-nums-grid"></div>
+      </div>
+
+      <div class="chip-grid-3x2">
+        <button type="button" class="chip-btn chip-value" data-chip="10" onclick="selectChip(10)">₹10</button>
+        <button type="button" class="chip-btn chip-value" data-chip="50" onclick="selectChip(50)">₹50</button>
+        <button type="button" class="chip-btn chip-value" data-chip="100" onclick="selectChip(100)">₹100</button>
+        <button type="button" class="chip-btn chip-value" data-chip="500" onclick="selectChip(500)">₹500</button>
+        <button type="button" class="chip-btn chip-value" data-chip="1000" onclick="selectChip(1000)">₹1000</button>
+        <button type="button" class="chip-btn chip-clear" onclick="clearCurrentBets()">Clear</button>
+      </div>
+
+      <div class="parchii-result-strip">
+        <button type="button" class="parchii-btn" onclick="openParchiiModal('wheel')">Parchii</button>
+        <div class="result-line">
+          <span id="wheelStatusText">Pick 1-12 &amp; spin</span>
+          <span id="wheelOutcomeBadge" class="outcome-tag">READY</span>
+        </div>
+      </div>
+
+      <div id="wheelHistoryLine" class="history-line"></div>
+
+      <div class="record-box">
+        <table class="record-table">
+          <thead>
+            <tr>
+              <th>Round</th>
+              <th>Slot</th>
+              <th>Bet</th>
+              <th>Payout</th>
+            </tr>
+          </thead>
+          <tbody id="wheelRecordBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Wallet Modal -->
+  <div id="walletModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('walletModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="walletModalTitle" class="modal-title">Deposit (Min ₹300)</h3>
+        <button type="button" class="close-x" onclick="closeModal('walletModal')">Close</button>
+      </div>
+
+      <div id="depositSection">
+        <div class="box-box">
+          <div><b>UPI ID:</b> <span id="displayAdminUpi">pappu.playing@upi</span></div>
+          <div><b>Scanner Label:</b> <span id="displayQrLabel">PAPPU OFFICIAL SCANNER</span></div>
+          <div id="qrGrid" class="qr-box"></div>
+          <img id="walletDepositScannerImg" class="scanner-preview" alt="Admin Deposit Scanner QR" />
+        </div>
+        <label style="font-size:11px;font-weight:800;">Deposit Amount (Min ₹300)</label>
+        <input type="number" id="depositAmountInput" class="input-dark" min="300" step="10" value="300" />
+        <label style="font-size:11px;font-weight:800;display:block;margin-top:6px;">UTR / Payment Ref (Optional)</label>
+        <input type="text" id="depositUtrInput" class="input-dark" placeholder="Enter UTR / Ref ID" />
+        <button type="button" class="btn btn-deposit" style="width:100%;margin-top:8px;" onclick="submitDeposit()">Confirm Deposit</button>
+      </div>
+
+      <div id="withdrawSection" style="display:none;">
+        <div class="box-box">
+          <div><b>Available Score:</b> <span id="withdrawAvailScore">300</span></div>
+          <div><b>Minimum Withdrawal:</b> ₹300</div>
+        </div>
+        <label style="font-size:11px;font-weight:800;">Withdraw Amount (Min ₹300)</label>
+        <input type="number" id="withdrawAmountInput" class="input-dark" min="300" step="10" value="300" />
+        <label style="font-size:11px;font-weight:800;display:block;margin-top:6px;">User UPI ID or QR Code Text</label>
+        <input type="text" id="withdrawQrTextInput" class="input-dark" placeholder="user@upi or UPI QR payload" />
+        <label style="font-size:11px;font-weight:800;display:block;margin-top:6px;">Upload Withdrawal QR Image (Optional)</label>
+        <input type="file" id="withdrawQrFileInput" class="input-dark" accept="image/*" onchange="handleWithdrawQrFile(event)" />
+        <img id="withdrawQrPreview" class="scanner-preview" alt="User Withdrawal QR Preview" />
+        <button type="button" class="btn btn-withdraw" style="width:100%;margin-top:8px;" onclick="submitWithdrawRequest()">Submit Withdrawal QR Request</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Referral Modal -->
+  <div id="referralModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('referralModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title">Refer &amp; Earn ₹50</h3>
+        <button type="button" class="close-x" onclick="closeModal('referralModal')">Close</button>
+      </div>
+      <div class="box-box">
+        <div><b>Your Referral Code:</b> <span id="myRefCodeText">PAPPU101</span></div>
+        <div><b>Bonus Rule:</b> ₹50 to sharer ONLY after referred friend completes Login + Deposit.</div>
+        <div><b>Completed Referrals:</b> <span id="completedRefCount">0</span> (Earned: ₹<span id="refEarnedTotal">0</span>)</div>
+      </div>
+      <label style="font-size:11px;font-weight:800;">Referral Link</label>
+      <div class="row-flex">
+        <input type="text" id="referralLinkInput" class="input-dark" readonly style="margin-top:0;" />
+        <button type="button" class="btn btn-share" onclick="copyReferralLink()">Copy</button>
+      </div>
+      <div class="box-box" style="margin-top:10px;">
+        <div style="font-weight:900;margin-bottom:4px;">Simulate Invited Friend (Login + Deposit)</div>
+        <input type="text" id="friendNameInput" class="input-dark" placeholder="Friend Name / ID (e.g. Friend#202)" />
+        <div class="row-flex">
+          <button type="button" class="btn" style="flex:1;" onclick="simulateFriendLogin()">1. Friend Login</button>
+          <button type="button" class="btn btn-deposit" style="flex:1;" onclick="simulateFriendDeposit()">2. Friend Deposit (₹300+)</button>
+        </div>
+        <div id="friendStatusMsg" style="margin-top:6px;color:#fde047;font-size:10px;font-weight:800;">No invited friend active yet.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Parchii Slip Modal -->
+  <div id="parchiiModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('parchiiModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title">Parchii Bet Slip</h3>
+        <button type="button" class="close-x" onclick="closeModal('parchiiModal')">Close</button>
+      </div>
+      <div id="parchiiSlipBody" class="box-box" style="background:#fef9c3;color:#1e1b18;font-family:monospace;"></div>
+    </div>
+  </div>
+
+  <!-- Admin PIN & Control Modal (#admin) -->
+  <div id="adminModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('adminModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title">Admin Control (#admin)</h3>
+        <button type="button" class="close-x" onclick="closeModal('adminModal')">Close</button>
+      </div>
+
+      <div id="adminPinGate">
+        <label style="font-size:11px;font-weight:800;">Enter Admin PIN (Default: 1234)</label>
+        <input type="password" id="adminPinInput" class="input-dark" placeholder="••••" maxlength="8" />
+        <button type="button" class="btn btn-admin" style="width:100%;margin-top:8px;" onclick="verifyAdminPin()">Unlock Admin</button>
+        <div id="adminPinError" style="color:#fca5a5;font-size:11px;font-weight:800;margin-top:6px;"></div>
+      </div>
+
+      <div id="adminDashboard" style="display:none;">
+        <div class="admin-tabs">
+          <button type="button" id="tabQrBtn" class="admin-tab-btn active" onclick="switchAdminTab('qr')">Deposit QR</button>
+          <button type="button" id="tabWithdrawalsBtn" class="admin-tab-btn" onclick="switchAdminTab('withdrawals')">Withdrawals</button>
+          <button type="button" id="tabPoolBtn" class="admin-tab-btn" onclick="switchAdminTab('pool')">Pool &amp; Pin</button>
+        </div>
+
+        <div id="adminTabQr">
+          <label style="font-size:11px;font-weight:800;">Admin UPI ID</label>
+          <input type="text" id="adminUpiInput" class="input-dark" />
+          <label style="font-size:11px;font-weight:800;display:block;margin-top:6px;">Scanner Label</label>
+          <input type="text" id="adminQrLabelInput" class="input-dark" />
+          <label style="font-size:11px;font-weight:800;display:block;margin-top:6px;">Upload Admin Deposit QR Image</label>
+          <input type="file" id="adminQrFileInput" class="input-dark" accept="image/*" onchange="handleAdminQrFile(event)" />
+          <img id="adminQrPreview" class="scanner-preview" alt="Admin QR Preview" />
+          <button type="button" class="btn btn-deposit" style="width:100%;margin-top:8px;" onclick="saveAdminQrSettings()">Save Deposit QR</button>
+        </div>
+
+        <div id="adminTabWithdrawals" style="display:none;">
+          <div id="adminWithdrawalsList" class="box-box">No withdrawal requests yet.</div>
+        </div>
+
+        <div id="adminTabPool" style="display:none;">
+          <div class="box-box" id="adminPoolSummaryBox"></div>
+          <label style="font-size:11px;font-weight:800;">Simulated Multi-User Pool Count (1 to 1000)</label>
+          <input type="number" id="adminSimUsersInput" class="input-dark" min="0" max="1000" value="12" onchange="updateSimUserCount(this.value)" />
+          <label style="font-size:11px;font-weight:800;display:block;margin-top:6px;">Change Admin PIN</label>
+          <input type="text" id="adminNewPinInput" class="input-dark" placeholder="New 4+ digit PIN" />
+          <button type="button" class="btn btn-admin" style="width:100%;margin-top:8px;" onclick="saveNewAdminPin()">Update PIN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SYMBOLS = [
+      { id: "chhata", label: "Chhata", svg: '<path d="M4 24c0-9.5 9-16 20-16s20 6.5 20 16c-5-3-11-3-14 0-3-3-9-3-14 0-3-3-9-3-12 0z"/><path d="M24 24v12a4 4 0 0 1-8 0"/>' },
+      { id: "futbol", label: "Futbol", svg: '<circle cx="24" cy="24" r="17"/><polygon points="24,15 30,20 28,28 20,28 18,20"/><line x1="24" y1="15" x2="24" y2="7"/><line x1="30" y1="20" x2="39" y2="17"/><line x1="28" y1="28" x2="35" y2="36"/><line x1="20" y1="28" x2="13" y2="36"/><line x1="18" y1="20" x2="9" y2="17"/>' },
+      { id: "suraj", label: "Suraj", svg: '<circle cx="24" cy="24" r="9"/><line x1="24" y1="4" x2="24" y2="11"/><line x1="24" y1="37" x2="24" y2="44"/><line x1="4" y1="24" x2="11" y2="24"/><line x1="37" y1="24" x2="44" y2="24"/><line x1="10" y1="10" x2="15" y2="15"/><line x1="33" y1="33" x2="38" y2="38"/><line x1="38" y1="10" x2="33" y2="15"/><line x1="15" y1="33" x2="10" y2="38"/>' },
+      { id: "diya", label: "Diya", svg: '<path d="M8 27h32c-2 8-9 12-16 12s-14-4-16-12z"/><path d="M24 25c-4-4-4-10 0-15 4 5 4 11 0 15z"/>' },
+      { id: "gaay", label: "Gaay", svg: '<ellipse cx="24" cy="26" rx="12" ry="9"/><circle cx="36" cy="19" r="5"/><line x1="33" y1="14" x2="31" y2="9"/><line x1="38" y1="14" x2="40" y2="9"/><line x1="16" y1="34" x2="16" y2="42"/><line x1="21" y1="35" x2="21" y2="42"/><line x1="28" y1="35" x2="28" y2="42"/><line x1="32" y1="34" x2="32" y2="42"/><path d="M12 24c-4 0-6 3-5 7"/>' },
+      { id: "balti", label: "Balti", svg: '<path d="M13 15h22l-3 23H16L13 15z"/><path d="M14 15c0-6 20-6 20 0"/><line x1="14" y1="22" x2="34" y2="22"/>' },
+      { id: "patang", label: "Patang", svg: '<polygon points="24,6 37,21 24,36 11,21"/><line x1="24" y1="6" x2="24" y2="36"/><line x1="11" y1="21" x2="37" y2="21"/><path d="M24 36c-3 4 3 6 0 10"/>' },
+      { id: "lattu", label: "Lattu", svg: '<path d="M13 18c0-5 22-5 22 0 0 8-7 15-11 22-4-7-11-14-11-22z"/><line x1="24" y1="7" x2="24" y2="14"/><line x1="24" y1="40" x2="24" y2="45"/>' },
+      { id: "gulab", label: "Gulab", svg: '<circle cx="24" cy="20" r="9"/><path d="M19 19c0-3 10-3 10 0s-10 4-10 1"/><path d="M24 29v13"/><path d="M24 35c-5-2-8 1-6 4 3 1 6-1 6-4z"/><path d="M24 33c5-2 8 1 6 4-3 1-6-1-6-4z"/>' },
+      { id: "titli", label: "Titli", svg: '<line x1="24" y1="12" x2="24" y2="38"/><path d="M24 21c-7-9-16-6-14 2 1 4 7 4 14 1z"/><path d="M24 21c7-9 16-6 14 2-1 4-7 4-14 1z"/><path d="M24 24c-6 2-11 8-8 12 3 3 7-2 8-10z"/><path d="M24 24c6 2 11 8 8 12-3 3-7-2-8-10z"/>' },
+      { id: "kabutar", label: "Kabutar", svg: '<path d="M10 32c5-2 8-8 11-14 2-4 7-5 10-2l5 2-4 3c0 7-5 13-13 13H10z"/><path d="M16 28l-7 7"/><line x1="21" y1="34" x2="20" y2="41"/><line x1="25" y1="34" x2="26" y2="41"/>' },
+      { id: "khargosh", label: "Khargosh", svg: '<ellipse cx="23" cy="30" rx="10" ry="7"/><circle cx="32" cy="22" r="5"/><ellipse cx="30" cy="11" rx="2" ry="7"/><ellipse cx="34" y="12" rx="2" ry="7"/><circle cx="13" cy="30" r="2.5"/>' }
+    ];
+
+    const STORAGE_KEY = "PAPPU_PLAYING_PICTURES_ORIGINAL_V1";
+    const WHEEL_SLICE_DEG = 360 / 12;
+
+    function normalizeMode(mode) {
+      const m = String(mode || "").toLowerCase();
+      if (m === "school" || m === "score" || m === "cartoon") return "cartoon";
+      return "wheel";
+    }
+
+    function createDefaultState() {
+      return {
+        userId: "P#101",
+        score: 300,
+        selectedChip: 10,
+        cartoonBets: {},
+        wheelBets: {},
+        roundNumber: 1,
+        countdown: 30,
+        adminPin: "1234",
+        adminUpi: "pappu.playing@upi",
+        qrLabel: "PAPPU OFFICIAL SCANNER",
+        adminQrImage: "",
+        simExternalUsers: 12,
+        referralCode: "PAPPU101",
+        completedReferrals: 0,
+        referralBonusEarned: 0,
+        invitedFriend: {
+          name: "",
+          loggedIn: false,
+          deposited: false,
+          bonusCredited: false
+        },
+        withdrawals: [],
+        cartoonHistory: [],
+        wheelHistory: [],
+        lastWinner: {
+          cartoon: null,
+          wheel: null
+        }
+      };
+    }
+
+    function loadState() {
+      const base = createDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return base;
+        const parsed = JSON.parse(raw);
+        return {
+          ...base,
+          ...parsed,
+          cartoonBets: parsed.cartoonBets && typeof parsed.cartoonBets === "object" ? parsed.cartoonBets : {},
+          wheelBets: parsed.wheelBets && typeof parsed.wheelBets === "object" ? parsed.wheelBets : {},
+          invitedFriend: {
+            ...base.invitedFriend,
+            ...(parsed.invitedFriend && typeof parsed.invitedFriend === "object" ? parsed.invitedFriend : {})
+          },
+          withdrawals: Array.isArray(parsed.withdrawals) ? parsed.withdrawals : [],
+          cartoonHistory: Array.isArray(parsed.cartoonHistory) ? parsed.cartoonHistory : [],
+          wheelHistory: Array.isArray(parsed.wheelHistory) ? parsed.wheelHistory : [],
+          lastWinner: {
+            ...base.lastWinner,
+            ...(parsed.lastWinner && typeof parsed.lastWinner === "object" ? parsed.lastWinner : {})
+          }
+        };
+      } catch (e) {
+        return base;
+      }
+    }
+
+    let state = loadState();
+    let wheelAngleDeg = 0;
+    let isSpinning = false;
+    let activeAdminTab = "qr";
+    let pendingWithdrawQrDataUrl = "";
+    let lastParchiiMode = "cartoon";
+    let flashTimeoutId = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    window.PappuDBSync = {
+      exportJSON() {
+        return JSON.stringify(state, null, 2);
+      },
+      importJSON(jsonStr) {
+        try {
+          const obj = typeof jsonStr === "string" ? JSON.parse(jsonStr) : jsonStr;
+          if (!obj || typeof obj !== "object") return false;
+          state = {
+            ...createDefaultState(),
+            ...obj,
+            cartoonBets: obj.cartoonBets && typeof obj.cartoonBets === "object" ? obj.cartoonBets : {},
+            wheelBets: obj.wheelBets && typeof obj.wheelBets === "object" ? obj.wheelBets : {},
+            withdrawals: Array.isArray(obj.withdrawals) ? obj.withdrawals : [],
+            cartoonHistory: Array.isArray(obj.cartoonHistory) ? obj.cartoonHistory : [],
+            wheelHistory: Array.isArray(obj.wheelHistory) ? obj.wheelHistory : []
+          };
+          saveState();
+          renderAll();
+          return true;
+        } catch (err) {
+          return false;
+        }
+      },
+      getState() {
+        return structuredClone(state);
+      }
+    };
+
+    function getBetsObj(mode) {
+      return normalizeMode(mode) === "cartoon" ? state.cartoonBets : state.wheelBets;
+    }
+
+    function getTotalActiveBet() {
+      const cSum = Object.values(state.cartoonBets).reduce((a, b) => a + (Number(b) || 0), 0);
+      const wSum = Object.values(state.wheelBets).reduce((a, b) => a + (Number(b) || 0), 0);
+      return cSum + wSum;
+    }
+
+    function showScreen(screenId) {
+      document.querySelectorAll(".screen").forEach((el) => el.classList.remove("active"));
+      const target = document.getElementById(screenId) || document.getElementById("menuScreen");
+      target.classList.add("active");
+      if (screenId === "wheelScreen") {
+        drawWheel(wheelAngleDeg);
+      }
+    }
+
+    function selectChip(amount) {
+      state.selectedChip = Number(amount) || 10;
+      saveState();
+      renderChips();
+    }
+
+    function renderChips() {
+      document.querySelectorAll(".chip-btn.chip-value").forEach((btn) => {
+        const val = Number(btn.getAttribute("data-chip"));
+        if (val === state.selectedChip) {
+          btn.classList.add("chip-selected");
+        } else {
+          btn.classList.remove("chip-selected");
+        }
+      });
+    }
+
+    function placeBet(mode, key) {
+      if (isSpinning) return;
+      const m = normalizeMode(mode);
+      const chip = Number(state.selectedChip) || 10;
+      if (state.score < chip) {
+        setStatus(m, "Insufficient Score! Deposit Min ₹300.", "outcome-loss");
+        return;
+      }
+      const bets = getBetsObj(m);
+      const k = String(key);
+      bets[k] = (Number(bets[k]) || 0) + chip;
+      state.score -= chip;
+      saveState();
+      renderAll();
+      setStatus(m, `Placed ₹${chip} on ${m === "cartoon" ? k.toUpperCase() : "Slot " + k}`, "outcome-win");
+    }
+
+    function clearCurrentBets() {
+      if (isSpinning) return;
+      const refund = getTotalActiveBet();
+      state.score += refund;
+      state.cartoonBets = {};
+      state.wheelBets = {};
+      saveState();
+      renderAll();
+      setStatus("cartoon", "Bets cleared & refunded", "READY");
+      setStatus("wheel", "Bets cleared & refunded", "READY");
+    }
+
+    function setStatus(mode, text, tagClass) {
+      const m = normalizeMode(mode);
+      const textEl = document.getElementById(m === "cartoon" ? "cartoonStatusText" : "wheelStatusText");
+      const badgeEl = document.getElementById(m === "cartoon" ? "cartoonOutcomeBadge" : "wheelOutcomeBadge");
+      if (textEl) textEl.textContent = text;
+      if (badgeEl) {
+        badgeEl.className = "outcome-tag";
+        if (tagClass === "outcome-win") {
+          badgeEl.classList.add("outcome-win");
+          badgeEl.textContent = "WIN";
+        } else if (tagClass === "outcome-loss") {
+          badgeEl.classList.add("outcome-loss");
+          badgeEl.textContent = "LOSS";
+        } else {
+          badgeEl.textContent = "READY";
+        }
+      }
+    }
+
+    function pickOutcome(mode, keys, betsMap) {
+      const userBetCount = Object.keys(betsMap).filter((k) => (Number(betsMap[k]) || 0) > 0).length;
+      const totalActiveUsers = userBetCount + (Number(state.simExternalUsers) || 0);
+
+      const loadByKey = {};
+      keys.forEach((k, idx) => {
+        const own = Number(betsMap[k]) || 0;
+        const simLoad = ((totalActiveUsers * 37 + idx * 19 + state.roundNumber * 11) % 7) * 10;
+        loadByKey[k] = own + (totalActiveUsers >= 4 ? simLoad : 0);
+      });
+
+      const activeKeys = keys.filter((k) => (Number(betsMap[k]) || 0) > 0);
+
+      if (totalActiveUsers > 0 && totalActiveUsers <= 3 && activeKeys.length > 0) {
+        const isWinRoll = Math.random() < 0.4;
+        if (isWinRoll) {
+          return activeKeys[Math.floor(Math.random() * activeKeys.length)];
+        }
+        const nonActive = keys.filter((k) => !activeKeys.includes(k));
+        if (nonActive.length > 0) {
+          return nonActive[Math.floor(Math.random() * nonActive.length)];
+        }
+      }
+
+      let minLoad = Infinity;
+      keys.forEach((k) => {
+        if (loadByKey[k] < minLoad) minLoad = loadByKey[k];
+      });
+      const lowestCandidates = keys.filter((k) => loadByKey[k] === minLoad);
+      return lowestCandidates[Math.floor(Math.random() * lowestCandidates.length)];
+    }
+
+    function highlightWinner(mode, winnerKey) {
+      const m = normalizeMode(mode);
+      document.querySelectorAll(".winner-flash").forEach((el) => el.classList.remove("winner-flash"));
+      if (m === "cartoon") {
+        const tile = document.querySelector(`.cartoon-tile[data-sym="${winnerKey}"]`);
+        if (tile) tile.classList.add("winner-flash");
+      } else {
+        const btn = document.querySelector(`.wheel-num-btn[data-num="${winnerKey}"]`);
+        if (btn) btn.classList.add("winner-flash");
+      }
+      if (flashTimeoutId) clearTimeout(flashTimeoutId);
+      flashTimeoutId = setTimeout(() => {
+        document.querySelectorAll(".winner-flash").forEach((el) => el.classList.remove("winner-flash"));
+      }, 2500);
+    }
+
+    function settleRound(mode, forcedWinner) {
+      const m = normalizeMode(mode);
+      const isCartoon = m === "cartoon";
+      const keys = isCartoon ? SYMBOLS.map((s) => s.id) : Array.from({ length: 12 }, (_, i) => String(i + 1));
+      const betsMap = isCartoon ? { ...state.cartoonBets } : { ...state.wheelBets };
+      const totalModeBet = Object.values(betsMap).reduce((a, b) => a + (Number(b) || 0), 0);
+
+      const winnerKey = forcedWinner || pickOutcome(m, keys, betsMap);
+      const winningBet = Number(betsMap[winnerKey]) || 0;
+      const payout = winningBet > 0 ? winningBet * 10 : 0;
+
+      if (payout > 0) {
+        state.score += payout;
+      }
+
+      if (isCartoon) {
+        state.cartoonBets = {};
+        state.lastWinner.cartoon = winnerKey;
+      } else {
+        state.wheelBets = {};
+        state.lastWinner.wheel = winnerKey;
+      }
+
+      const entry = {
+        round: state.roundNumber,
+        winner: isCartoon ? winnerKey.toUpperCase() : `Slot ${winnerKey}`,
+        bet: totalModeBet,
+        payout,
+        win: payout > 0
+      };
+
+      if (isCartoon) {
+        state.cartoonHistory.unshift(entry);
+        state.cartoonHistory = state.cartoonHistory.slice(0, 25);
+      } else {
+        state.wheelHistory.unshift(entry);
+        state.wheelHistory = state.wheelHistory.slice(0, 25);
+      }
+
+      state.roundNumber += 1;
+      state.countdown = 30;
+      saveState();
+      renderAll();
+      highlightWinner(m, winnerKey);
+
+      if (totalModeBet > 0) {
+        if (payout > 0) {
+          setStatus(m, `Winner ${entry.winner} • Won ₹${payout}`, "outcome-win");
+        } else {
+          setStatus(m, `Winner ${entry.winner} • Loss ₹${totalModeBet}`, "outcome-loss");
+        }
+      } else {
+        setStatus(m, `Winner ${entry.winner} (No Bet)`, "READY");
+      }
+    }
+
+    function drawWheel(angleDeg) {
+      const canvas = document.getElementById("luckyWheelCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const r = Math.min(cx, cy) - 4;
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate((angleDeg * Math.PI) / 180);
+
+      for (let i = 0; i < 12; i++) {
+        const startDeg = -90 + i * WHEEL_SLICE_DEG - WHEEL_SLICE_DEG / 2;
+        const endDeg = startDeg + WHEEL_SLICE_DEG;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, r, (startDeg * Math.PI) / 180, (endDeg * Math.PI) / 180);
+        ctx.closePath();
+        ctx.fillStyle = i % 2 === 0 ? "#1e293b" : "#334155";
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "#facc15";
+        ctx.stroke();
+
+        ctx.save();
+        const midRad = (((startDeg + endDeg) / 2) * Math.PI) / 180;
+        ctx.rotate(midRad);
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#fef08a";
+        ctx.font = "900 13px system-ui, sans-serif";
+        ctx.fillText(String(i + 1), r - 9, 0);
+        ctx.restore();
+      }
+
+      ctx.beginPath();
+      ctx.arc(0, 0, 15, 0, Math.PI * 2);
+      ctx.fillStyle = "#0f172a";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#fde047";
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function spinWheelRound(source) {
+      if (isSpinning) return;
+      isSpinning = true;
+
+      const keys = Array.from({ length: 12 }, (_, i) => String(i + 1));
+      const winnerSlotStr = pickOutcome("wheel", keys, state.wheelBets);
+      const winnerIndex = Number(winnerSlotStr) - 1;
+
+      const targetCenterDeg = winnerIndex * WHEEL_SLICE_DEG;
+      const currentMod = ((wheelAngleDeg % 360) + 360) % 360;
+      const desiredMod = ((-targetCenterDeg) % 360 + 360) % 360;
+      let delta = desiredMod - currentMod;
+      if (delta < 0) delta += 360;
+      const totalDelta = 360 * 5 + delta;
+
+      const startDeg = wheelAngleDeg;
+      const duration = source === "manual" ? 1900 : 1400;
+      const startTime = performance.now();
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        wheelAngleDeg = startDeg + totalDelta * eased;
+        drawWheel(wheelAngleDeg);
+
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else {
+          wheelAngleDeg = ((wheelAngleDeg % 360) + 360) % 360;
+          drawWheel(wheelAngleDeg);
+          isSpinning = false;
+          settleRound("wheel", winnerSlotStr);
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    function renderCartoonBoard() {
+      const topRow = document.getElementById("cartoonRowTop");
+      const botRow = document.getElementById("cartoonRowBottom");
+      if (!topRow || !botRow) return;
+      topRow.innerHTML = "";
+      botRow.innerHTML = "";
+
+      SYMBOLS.forEach((sym, idx) => {
+        const betAmt = Number(state.cartoonBets[sym.id]) || 0;
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "cartoon-tile" + (betAmt > 0 ? " selected-green" : "");
+        tile.setAttribute("data-sym", sym.id);
+        tile.setAttribute("title", sym.label);
+        tile.onclick = () => placeBet("cartoon", sym.id);
+
+        tile.innerHTML = `
+          ${betAmt > 0 ? `<span class="bet-badge">₹${betAmt}</span>` : ""}
+          <div class="symbol-svg-wrap"><svg viewBox="0 0 48 48">${sym.svg}</svg></div>
+        `;
+
+        if (idx < 6) {
+          topRow.appendChild(tile);
+        } else {
+          botRow.appendChild(tile);
+        }
+      });
+    }
+
+    function renderWheelGrid() {
+      const grid = document.getElementById("wheelNumsGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      for (let n = 1; n <= 12; n++) {
+        const key = String(n);
+        const betAmt = Number(state.wheelBets[key]) || 0;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "wheel-num-btn" + (betAmt > 0 ? " selected-green" : "");
+        btn.setAttribute("data-num", key);
+        btn.onclick = () => placeBet("wheel", key);
+        btn.innerHTML = `
+          <span>${n}</span>
+          ${betAmt > 0 ? `<span class="bet-badge">₹${betAmt}</span>` : ""}
+        `;
+        grid.appendChild(btn);
+      }
+    }
+
+    function renderHistoryAndRecords() {
+      const cHistEl = document.getElementById("cartoonHistoryLine");
+      const wHistEl = document.getElementById("wheelHistoryLine");
+      const cBody = document.getElementById("cartoonRecordBody");
+      const wBody = document.getElementById("wheelRecordBody");
+
+      if (cHistEl) {
+        cHistEl.innerHTML = state.cartoonHistory.length
+          ? state.cartoonHistory.slice(0, 12).map((h) => `
+              <span class="history-pill">
+                <span class="radio-dot ${h.win ? "dot-green" : "dot-red"}"></span>
+                #${h.round} ${h.winner}
+              </span>
+            `).join("")
+          : '<span class="history-pill"><span class="radio-dot dot-red"></span>No rounds yet</span>';
+      }
+
+      if (wHistEl) {
+        wHistEl.innerHTML = state.wheelHistory.length
+          ? state.wheelHistory.slice(0, 12).map((h) => `
+              <span class="history-pill">
+                <span class="radio-dot ${h.win ? "dot-green" : "dot-red"}"></span>
+                #${h.round} ${h.winner}
+              </span>
+            `).join("")
+          : '<span class="history-pill"><span class="radio-dot dot-red"></span>No spins yet</span>';
+      }
+
+      if (cBody) {
+        cBody.innerHTML = state.cartoonHistory.length
+          ? state.cartoonHistory.map((h) => `
+              <tr>
+                <td>#${h.round}</td>
+                <td>${h.winner}</td>
+                <td>₹${h.bet}</td>
+                <td>₹${h.payout}</td>
+              </tr>
+            `).join("")
+          : '<tr><td colspan="4">No cartoon records yet</td></tr>';
+      }
+
+      if (wBody) {
+        wBody.innerHTML = state.wheelHistory.length
+          ? state.wheelHistory.map((h) => `
+              <tr>
+                <td>#${h.round}</td>
+                <td>${h.winner}</td>
+                <td>₹${h.bet}</td>
+                <td>₹${h.payout}</td>
+              </tr>
+            `).join("")
+          : '<tr><td colspan="4">No wheel records yet</td></tr>';
+      }
+    }
+
+    function renderHeaderStats() {
+      const badge = document.getElementById("accountBadgeText");
+      const scoreEl = document.getElementById("scoreDisplay");
+      const activeBetEl = document.getElementById("activeBetDisplay");
+      const timerEl = document.getElementById("timerDisplay");
+      const wAvail = document.getElementById("withdrawAvailScore");
+
+      if (badge) badge.textContent = `ID: ${state.userId} • ₹${state.score}`;
+      if (scoreEl) scoreEl.textContent = String(state.score);
+      if (activeBetEl) activeBetEl.textContent = String(getTotalActiveBet());
+      if (timerEl) {
+        const sec = Math.max(0, Number(state.countdown) || 0);
+        timerEl.textContent = `00:${sec < 10 ? "0" + sec : sec}`;
+      }
+      if (wAvail) wAvail.textContent = String(state.score);
+    }
+
+    function renderQrMatrix() {
+      const grid = document.getElementById("qrGrid");
+      const img = document.getElementById("walletDepositScannerImg");
+      const upiEl = document.getElementById("displayAdminUpi");
+      const labelEl = document.getElementById("displayQrLabel");
+
+      if (upiEl) upiEl.textContent = state.adminUpi || "pappu.playing@upi";
+      if (labelEl) labelEl.textContent = state.qrLabel || "PAPPU OFFICIAL SCANNER";
+
+      if (img) {
+        if (state.adminQrImage) {
+          img.src = state.adminQrImage;
+          img.classList.add("visible");
+          if (grid) grid.style.display = "none";
+        } else {
+          img.classList.remove("visible");
+          if (grid) grid.style.display = "grid";
+        }
+      }
+
+      if (!grid) return;
+      grid.innerHTML = "";
+      const seedStr = `${state.adminUpi}|${state.qrLabel}`;
+      for (let i = 0; i < 49; i++) {
+        const cell = document.createElement("div");
+        cell.className = "qr-cell";
+        const code = seedStr.charCodeAt(i % seedStr.length) + i * 7;
+        cell.style.backgroundColor = code % 2 === 0 ? "#090d16" : "#ffffff";
+        grid.appendChild(cell);
+      }
+    }
+
+    function openWalletModal(type) {
+      const isDep = type === "deposit";
+      document.getElementById("walletModalTitle").textContent = isDep ? "Deposit (Min ₹300)" : "Withdraw (Min ₹300)";
+      document.getElementById("depositSection").style.display = isDep ? "block" : "none";
+      document.getElementById("withdrawSection").style.display = isDep ? "none" : "block";
+      renderQrMatrix();
+      renderHeaderStats();
+      document.getElementById("walletModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("open");
+    }
+
+    function submitDeposit() {
+      const amt = Number(document.getElementById("depositAmountInput").value) || 0;
+      if (amt < 300) {
+        alert("Minimum deposit is ₹300.");
+        return;
+      }
+      state.score += amt;
+      if (state.invitedFriend.loggedIn && !state.invitedFriend.deposited) {
+        state.invitedFriend.deposited = true;
+        if (!state.invitedFriend.bonusCredited) {
+          state.invitedFriend.bonusCredited = true;
+          state.completedReferrals += 1;
+          state.referralBonusEarned += 50;
+          state.score += 50;
+        }
+      }
+      saveState();
+      renderAll();
+      closeModal("walletModal");
+      alert(`Deposited ₹${amt} successfully!`);
+    }
+
+    function handleWithdrawQrFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        pendingWithdrawQrDataUrl = e.target.result || "";
+        const prev = document.getElementById("withdrawQrPreview");
+        if (prev && pendingWithdrawQrDataUrl) {
+          prev.src = pendingWithdrawQrDataUrl;
+          prev.classList.add("visible");
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function submitWithdrawRequest() {
+      const amt = Number(document.getElementById("withdrawAmountInput").value) || 0;
+      const qrText = (document.getElementById("withdrawQrTextInput").value || "").trim();
+      if (amt < 300) {
+        alert("Minimum withdrawal is ₹300.");
+        return;
+      }
+      if (amt > state.score) {
+        alert("Insufficient score for withdrawal.");
+        return;
+      }
+      if (!qrText && !pendingWithdrawQrDataUrl) {
+        alert("Please enter UPI/QR text or upload withdrawal QR image.");
+        return;
+      }
+
+      state.score -= amt;
+      state.withdrawals.unshift({
+        id: "WD-" + Date.now().toString().slice(-5),
+        userId: state.userId,
+        amount: amt,
+        qrText: qrText || "QR Image Attached",
+        qrImage: pendingWithdrawQrDataUrl,
+        status: "pending"
+      });
+      pendingWithdrawQrDataUrl = "";
+      document.getElementById("withdrawQrTextInput").value = "";
+      document.getElementById("withdrawQrFileInput").value = "";
+      document.getElementById("withdrawQrPreview").classList.remove("visible");
+
+      saveState();
+      renderAll();
+      closeModal("walletModal");
+      alert("Withdrawal QR request submitted for Admin approval.");
+    }
+
+    function openReferralModal() {
+      const linkInput = document.getElementById("referralLinkInput");
+      const baseUrl = window.location.href.split("#")[0];
+      if (linkInput) {
+        linkInput.value = `${baseUrl}?ref=${encodeURIComponent(state.referralCode)}`;
+      }
+      document.getElementById("myRefCodeText").textContent = state.referralCode;
+      document.getElementById("completedRefCount").textContent = String(state.completedReferrals);
+      document.getElementById("refEarnedTotal").textContent = String(state.referralBonusEarned);
+      updateFriendStatusText();
+      document.getElementById("referralModal").classList.add("open");
+    }
+
+    function copyReferralLink() {
+      const el = document.getElementById("referralLinkInput");
+      if (!el) return;
+      el.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(el.value).catch(() => {});
+      }
+      alert("Referral link copied!");
+    }
+
+    function updateFriendStatusText() {
+      const el = document.getElementById("friendStatusMsg");
+      if (!el) return;
+      const f = state.invitedFriend;
+      if (!f.name && !f.loggedIn && !f.deposited) {
+        el.textContent = "No invited friend active yet.";
+        return;
+      }
+      const label = f.name || "Invited Friend";
+      if (f.loggedIn && f.deposited) {
+        el.textContent = `${label}: Login ✅ + Deposit ✅ → ₹50 Bonus Credited!`;
+      } else if (f.loggedIn) {
+        el.textContent = `${label}: Login ✅ (Deposit pending for ₹50 bonus)`;
+      } else {
+        el.textContent = `${label}: Deposit ✅ (Login pending for ₹50 bonus)`;
+      }
+    }
+
+    function simulateFriendLogin() {
+      const nameVal = (document.getElementById("friendNameInput").value || "").trim() || "Friend#202";
+      state.invitedFriend.name = nameVal;
+      state.invitedFriend.loggedIn = true;
+      checkReferralBonusAward();
+      saveState();
+      renderAll();
+      updateFriendStatusText();
+    }
+
+    function simulateFriendDeposit() {
+      const nameVal = (document.getElementById("friendNameInput").value || "").trim() || "Friend#202";
+      state.invitedFriend.name = nameVal;
+      state.invitedFriend.deposited = true;
+      checkReferralBonusAward();
+      saveState();
+      renderAll();
+      updateFriendStatusText();
+    }
+
+    function checkReferralBonusAward() {
+      if (state.invitedFriend.loggedIn && state.invitedFriend.deposited && !state.invitedFriend.bonusCredited) {
+        state.invitedFriend.bonusCredited = true;
+        state.completedReferrals += 1;
+        state.referralBonusEarned += 50;
+        state.score += 50;
+      }
+    }
+
+    function openParchiiModal(mode) {
+      lastParchiiMode = normalizeMode(mode);
+      const isCartoon = lastParchiiMode === "cartoon";
+      const bets = isCartoon ? state.cartoonBets : state.wheelBets;
+      const lines = Object.entries(bets)
+        .filter(([, v]) => Number(v) > 0)
+        .map(([k, v]) => `${isCartoon ? k.toUpperCase() : "Slot " + k}: ₹${v}`);
+      const total = Object.values(bets).reduce((a, b) => a + (Number(b) || 0), 0);
+
+      document.getElementById("parchiiSlipBody").innerHTML = `
+        <div><b>PAPPU PLAYING PICTURES - ORIGINAL</b></div>
+        <div>Mode: ${isCartoon ? "12 Cartoon Board" : "1-12 Lucky Wheel"}</div>
+        <div>Round: #${state.roundNumber} • ID: ${state.userId}</div>
+        <hr style="border-color:rgba(30,27,24,0.25);margin:6px 0;" />
+        <div>${lines.length ? lines.join("<br/>") : "No active bets placed yet."}</div>
+        <hr style="border-color:rgba(30,27,24,0.25);margin:6px 0;" />
+        <div><b>Total Stake: ₹${total}</b> (10x Win: ₹${total * 10})</div>
+      `;
+      document.getElementById("parchiiModal").classList.add("open");
+    }
+
+    function openAdminModal() {
+      document.getElementById("adminPinError").textContent = "";
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminPinGate").style.display = "block";
+      document.getElementById("adminDashboard").style.display = "none";
+      document.getElementById("adminModal").classList.add("open");
+    }
+
+    function verifyAdminPin() {
+      const entered = (document.getElementById("adminPinInput").value || "").trim();
+      if (entered === String(state.adminPin)) {
+        document.getElementById("adminPinGate").style.display = "none";
+        document.getElementById("adminDashboard").style.display = "block";
+        document.getElementById("adminUpiInput").value = state.adminUpi;
+        document.getElementById("adminQrLabelInput").value = state.qrLabel;
+        document.getElementById("adminSimUsersInput").value = String(state.simExternalUsers);
+        const prev = document.getElementById("adminQrPreview");
+        if (state.adminQrImage) {
+          prev.src = state.adminQrImage;
+          prev.classList.add("visible");
+        } else {
+          prev.classList.remove("visible");
+        }
+        switchAdminTab(activeAdminTab);
+      } else {
+        document.getElementById("adminPinError").textContent = "Wrong PIN! Default PIN is 1234.";
+      }
+    }
+
+    function switchAdminTab(tab) {
+      activeAdminTab = tab;
+      document.getElementById("tabQrBtn").classList.toggle("active", tab === "qr");
+      document.getElementById("tabWithdrawalsBtn").classList.toggle("active", tab === "withdrawals");
+      document.getElementById("tabPoolBtn").classList.toggle("active", tab === "pool");
+
+      document.getElementById("adminTabQr").style.display = tab === "qr" ? "block" : "none";
+      document.getElementById("adminTabWithdrawals").style.display = tab === "withdrawals" ? "block" : "none";
+      document.getElementById("adminTabPool").style.display = tab === "pool" ? "block" : "none";
+
+      if (tab === "withdrawals") renderAdminWithdrawals();
+      if (tab === "pool") renderAdminPoolInfo();
+    }
+
+    function handleAdminQrFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        state.adminQrImage = e.target.result || "";
+        const prev = document.getElementById("adminQrPreview");
+        if (prev && state.adminQrImage) {
+          prev.src = state.adminQrImage;
+          prev.classList.add("visible");
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveAdminQrSettings() {
+      state.adminUpi = (document.getElementById("adminUpiInput").value || "").trim() || "pappu.playing@upi";
+      state.qrLabel = (document.getElementById("adminQrLabelInput").value || "").trim() || "PAPPU OFFICIAL SCANNER";
+      saveState();
+      renderQrMatrix();
+      alert("Deposit QR & UPI saved!");
+    }
+
+    function renderAdminWithdrawals() {
+      const box = document.getElementById("adminWithdrawalsList");
+      if (!box) return;
+      if (!state.withdrawals.length) {
+        box.innerHTML = "No withdrawal requests yet.";
+        return;
+      }
+      box.innerHTML = state.withdrawals.map((w) => `
+        <div style="border-bottom:1px solid rgba(148,163,184,0.2);padding:6px 0;">
+          <div><b>${w.id}</b> • ${w.userId} • <b>₹${w.amount}</b> • Status: <b>${w.status.toUpperCase()}</b></div>
+          <div style="font-size:10px;color:#cbd5e1;">QR/UPI: ${w.qrText}</div>
+          ${w.qrImage ? `<img src="${w.qrImage}" alt="User QR" style="width:64px;height:64px;object-fit:contain;background:#fff;border-radius:6px;margin-top:4px;" />` : ""}
+          ${w.status === "pending" ? `
+            <div class="row-flex">
+              <button type="button" class="btn btn-deposit" onclick="decideWithdrawal('${w.id}', 'approved')">Approve</button>
+              <button type="button" class="btn btn-withdraw" onclick="decideWithdrawal('${w.id}', 'rejected')">Reject &amp; Refund</button>
+            </div>
+          ` : ""}
+        </div>
+      `).join("");
+    }
+
+    function decideWithdrawal(id, decision) {
+      const item = state.withdrawals.find((x) => x.id === id);
+      if (!item || item.status !== "pending") return;
+      item.status = decision;
+      if (decision === "rejected") {
+        state.score += Number(item.amount) || 0;
+      }
+      saveState();
+      renderAll();
+      renderAdminWithdrawals();
+    }
+
+    function updateSimUserCount(val) {
+      const n = Math.max(0, Math.min(1000, Number(val) || 0));
+      state.simExternalUsers = n;
+      saveState();
+      renderAdminPoolInfo();
+    }
+
+    function renderAdminPoolInfo() {
+      const box = document.getElementById("adminPoolSummaryBox");
+      if (!box) return;
+      const totalUsers = (Number(state.simExternalUsers) || 0) + (getTotalActiveBet() > 0 ? 1 : 0);
+      const modeDesc = totalUsers > 0 && totalUsers <= 3
+        ? "1–3 Users Mode (40% Win / 60% Loss)"
+        : "Multi-User Low-Load / Zero-Bet Pool Mode";
+      box.innerHTML = `
+        <div><b>Active/Sim Users:</b> ${totalUsers}</div>
+        <div><b>Current Engine:</b> ${modeDesc}</div>
+        <div><b>Current Score:</b> ₹${state.score}</div>
+      `;
+    }
+
+    function saveNewAdminPin() {
+      const pinVal = (document.getElementById("adminNewPinInput").value || "").trim();
+      if (pinVal.length < 4) {
+        alert("PIN must be at least 4 characters.");
+        return;
+      }
+      state.adminPin = pinVal;
+      document.getElementById("adminNewPinInput").value = "";
+      saveState();
+      alert("Admin PIN updated!");
+    }
+
+    function renderAll() {
+      renderHeaderStats();
+      renderChips();
+      renderCartoonBoard();
+      renderWheelGrid();
+      renderHistoryAndRecords();
+      drawWheel(wheelAngleDeg);
+    }
+
+    setInterval(() => {
+      if (isSpinning) return;
+      if (state.countdown > 1) {
+        state.countdown -= 1;
+        renderHeaderStats();
+      } else {
+        const wheelActive = document.getElementById("wheelScreen").classList.contains("active");
+        if (wheelActive) {
+          spinWheelRound("auto");
+        } else {
+          settleRound("cartoon");
+        }
+      }
+    }, 1000);
+
+    window.addEventListener("hashchange", () => {
+      if (window.location.hash.toLowerCase() === "#admin") {
+        openAdminModal();
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderAll();
+      if (window.location.hash.toLowerCase() === "#admin") {
+        openAdminModal();
+      }
+    });
+  </script>
+</body>
+</html>
